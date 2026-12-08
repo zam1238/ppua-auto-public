@@ -33,8 +33,11 @@ jobs:
       APP_DIR: code
       PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
       # ---- 域名归属持久化（私有 Gist）----
-      GIST_ID: ${{ secrets.GIST_ID || 'b29582e100ec83d6e699dc8ad4c1563c' }}
-      # ⚠️ 上面的 GIST_ID 是作者自己的私有 gist，**使用者不要照抄**！请创建你自己的私有 gist，每一个yml都需要不一样的 GIST_ID
+      # ⚠️ 必须在你自己的仓库 Secrets 里配置 GIST_ID（你自己的私有 gist，每个 yml 各一个，别照抄别人的 id）。
+      #    这里不再回退默认值：回退到作者的 gist 会让「GIST_ID 未配置」检查形同虚设，
+      #    别人没配时会静默读到/写到作者的 gist（写回还必然 404/403）。本仓库已在 Secrets 配好。
+      GIST_ID: ${{ secrets.GIST_ID }}
+      # 创建方法：
       #    （gist.github.com → Create secret gist → 文件 domain_phones.json → 内容 {}），
       #    把 URL 末尾的 id 填到你自己仓库的 Secrets → GIST_ID 覆盖。
       GIST_PAT: ${{ secrets.GIST_PAT }}                    # Secret：fine-grained PAT（Gists: Read and write）
